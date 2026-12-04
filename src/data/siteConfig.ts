@@ -22,14 +22,14 @@ export interface SiteConfig {
    * Leave empty string '' to display the clean monogram wordmark.
    */
   logoUrl: string;
-  /**
-   * EASY UPDATE:
-   * 1. Place your personal photo in /public/images/profile.jpg
-   * 2. Set profilePhotoUrl: '/images/profile.jpg'
-   * Leave empty string '' to display the studio monogram portrait frame.
-   */
   profilePhotoUrl: string;
   heroImageUrl: string;
+  socials: {
+    instagramHandle: string;
+    instagramUrl: string;
+    linkedinUrl: string;
+    githubUrl: string;
+  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -54,6 +54,13 @@ export const siteConfig: SiteConfig = {
   logoUrl: '/assets/aistudio/logo_for_web._e3f05d74.jpeg',
   profilePhotoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_8.54.46_PM_55b6774d.jpeg',
   heroImageUrl: '/src/assets/images/hero_editing_suite_1796310876728.jpg',
+  socials: {
+    instagramHandle: '@its.me.gopi__',
+    instagramUrl: 'https://www.instagram.com/its.me.gopi__/',
+    linkedinUrl:
+      'https://www.linkedin.com/in/gopi-krishna01?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    githubUrl: 'https://github.com/gopikrishna5122008',
+  },
 };
 
 export function getWhatsAppLink(customMessage?: string): string {

@@ -5,6 +5,9 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Github,
+  Instagram,
+  Linkedin,
   MapPin,
   MessageCircle,
   Phone,
@@ -12,6 +15,8 @@ import {
 } from 'lucide-react';
 import { servicesList } from '../data/services';
 import { getWhatsAppLink, siteConfig } from '../data/siteConfig';
+import SectionBackdrop from './SectionBackdrop';
+import TypewriterText from './TypewriterText';
 
 interface ContactProps {
   selectedService: string;
@@ -32,7 +37,7 @@ export default function Contact({ selectedService }: ContactProps) {
     contact: '',
     service: selectedService || servicesList[0].title,
     format: '9:16 Vertical (Reels / Shorts)',
-    budget: 'Affordable Starter (₹300 – ₹800)',
+    budget: 'Starter Package (From ₹100)',
     details: '',
   });
   const [error, setError] = useState<string>('');
@@ -93,20 +98,34 @@ export default function Contact({ selectedService }: ContactProps) {
   ].join('\n');
 
   return (
-    <section id="contact" className="border-t border-white/10 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24"
+    >
+      <SectionBackdrop variant="contact" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Direct Contact Channels */}
+          {/* Left Column: Direct Contact Channels & Social Profiles */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.93 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             <p className="text-xs font-medium tracking-wide text-amber-400 sm:text-sm">Contact</p>
             <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Let&apos;s edit your next video.
+              Let&apos;s edit your next{' '}
+              <TypewriterText
+                phrases={['Instagram Reel.', 'YouTube Short.', 'Brand Promo.', 'Event Recap.']}
+                typingSpeed={55}
+                deletingSpeed={30}
+                pauseMs={1600}
+                startOnView
+                loop
+                className="text-amber-400"
+              />
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
               Share your raw footage goals, target platform, and timeline. Reach out directly on
@@ -158,10 +177,61 @@ export default function Contact({ selectedService }: ContactProps) {
                 </div>
               </div>
 
+              {/* Social Profiles */}
+              <div className="p-5">
+                <p className="text-xs font-medium text-zinc-400">Connect Online</p>
+                <div className="mt-3 grid grid-cols-3 gap-2.5">
+                  <motion.a
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ duration: 0.15 }}
+                    href={siteConfig.socials.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Instagram ${siteConfig.socials.instagramHandle}`}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#0A0B0F] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <Instagram className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                    <span className="truncate">Instagram</span>
+                  </motion.a>
+
+                  <motion.a
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ duration: 0.15 }}
+                    href={siteConfig.socials.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#0A0B0F] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <Linkedin className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                    <span className="truncate">LinkedIn</span>
+                  </motion.a>
+
+                  <motion.a
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ duration: 0.15 }}
+                    href={siteConfig.socials.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#0A0B0F] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <Github className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                    <span className="truncate">GitHub</span>
+                  </motion.a>
+                </div>
+                <p className="mt-2.5 text-xs text-zinc-500">
+                  Instagram: <span className="text-zinc-300">{siteConfig.socials.instagramHandle}</span>
+                </p>
+              </div>
+
               <div className="p-5">
                 <motion.a
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.985 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.15 }}
                   href={getWhatsAppLink()}
                   target="_blank"
@@ -175,12 +245,12 @@ export default function Contact({ selectedService }: ContactProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Project Enquiry Form */}
+          {/* Right Column: Project Enquiry Form with Zoom-In */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.93 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <div className="rounded-2xl border border-white/10 bg-[#101115] p-6 sm:p-8">
@@ -188,9 +258,9 @@ export default function Contact({ selectedService }: ContactProps) {
                 {submitted ? (
                   <motion.div
                     key="enquiry-success"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.25 }}
                     className="py-6"
                   >
@@ -247,171 +317,177 @@ export default function Contact({ selectedService }: ContactProps) {
                 ) : (
                   <motion.form
                     key="enquiry-form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.22 }}
                     onSubmit={handleSubmit}
                     noValidate
                     className="space-y-5"
                   >
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
-                      Project Enquiry Form
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Fill in your video requirements and get an affordable custom quote.
-                    </p>
-                  </div>
-
-                  {error && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
-                    >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
-                      <span>{error}</span>
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="enquiry-name" className="block text-xs font-medium text-zinc-300">
-                        Your Name
-                      </label>
-                      <input
-                        id="enquiry-name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="e.g. Karthik Raja"
-                        className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
-                      />
+                      <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+                        Project Enquiry Form
+                      </h3>
+                      <p className="mt-1 text-xs text-zinc-400">
+                        Fill in your video requirements and get an affordable custom quote.
+                      </p>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="enquiry-contact"
-                        className="block text-xs font-medium text-zinc-300"
+                    {error && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
                       >
-                        WhatsApp Number or Email
-                      </label>
-                      <input
-                        id="enquiry-contact"
-                        type="text"
-                        required
-                        value={form.contact}
-                        onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                        placeholder="e.g. 9876543210 or name@email.com"
-                        className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
-                      />
-                    </div>
-                  </div>
+                        <AlertCircle
+                          className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                          aria-hidden="true"
+                        />
+                        <span>{error}</span>
+                      </div>
+                    )}
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="enquiry-service"
-                        className="block text-xs font-medium text-zinc-300"
-                      >
-                        Service Needed
-                      </label>
-                      <select
-                        id="enquiry-service"
-                        value={form.service}
-                        onChange={(e) => setForm({ ...form, service: e.target.value })}
-                        className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
-                      >
-                        {servicesList.map((s) => (
-                          <option key={s.id} value={s.title}>
-                            {s.title}
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="enquiry-name"
+                          className="block text-xs font-medium text-zinc-300"
+                        >
+                          Your Name
+                        </label>
+                        <input
+                          id="enquiry-name"
+                          type="text"
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="e.g. Karthik Raja"
+                          className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="enquiry-contact"
+                          className="block text-xs font-medium text-zinc-300"
+                        >
+                          WhatsApp Number or Email
+                        </label>
+                        <input
+                          id="enquiry-contact"
+                          type="text"
+                          required
+                          value={form.contact}
+                          onChange={(e) => setForm({ ...form, contact: e.target.value })}
+                          placeholder="e.g. 9876543210 or name@email.com"
+                          className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="enquiry-service"
+                          className="block text-xs font-medium text-zinc-300"
+                        >
+                          Service Needed
+                        </label>
+                        <select
+                          id="enquiry-service"
+                          value={form.service}
+                          onChange={(e) => setForm({ ...form, service: e.target.value })}
+                          className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
+                        >
+                          {servicesList.map((s) => (
+                            <option key={s.id} value={s.title}>
+                              {s.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="enquiry-format"
+                          className="block text-xs font-medium text-zinc-300"
+                        >
+                          Video Aspect Format
+                        </label>
+                        <select
+                          id="enquiry-format"
+                          value={form.format}
+                          onChange={(e) => setForm({ ...form, format: e.target.value })}
+                          className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
+                        >
+                          <option value="9:16 Vertical (Reels / Shorts)">
+                            9:16 Vertical (Reels / Shorts)
                           </option>
-                        ))}
+                          <option value="16:9 Widescreen (YouTube / Promo)">
+                            16:9 Widescreen (YouTube / Promo)
+                          </option>
+                          <option value="4:5 Portrait (Feed Post)">4:5 Portrait (Feed Post)</option>
+                          <option value="Multiple Formats">Multiple Formats</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="enquiry-budget"
+                        className="block text-xs font-medium text-zinc-300"
+                      >
+                        Estimated Budget
+                      </label>
+                      <select
+                        id="enquiry-budget"
+                        value={form.budget}
+                        onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                        className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
+                      >
+                        <option value="Starter Package (From ₹100)">
+                          Starter Package (From ₹100)
+                        </option>
+                        <option value="Standard Edit (₹500 – ₹1,500)">
+                          Standard Edit (₹500 – ₹1,500)
+                        </option>
+                        <option value="Promotional / Commercial (₹1,500+)">
+                          Promotional / Commercial (₹1,500+)
+                        </option>
+                        <option value="Weekly / Monthly Package">Weekly / Monthly Package</option>
                       </select>
                     </div>
 
                     <div>
                       <label
-                        htmlFor="enquiry-format"
+                        htmlFor="enquiry-details"
                         className="block text-xs font-medium text-zinc-300"
                       >
-                        Video Aspect Format
+                        Project Brief
                       </label>
-                      <select
-                        id="enquiry-format"
-                        value={form.format}
-                        onChange={(e) => setForm({ ...form, format: e.target.value })}
-                        className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
-                      >
-                        <option value="9:16 Vertical (Reels / Shorts)">
-                          9:16 Vertical (Reels / Shorts)
-                        </option>
-                        <option value="16:9 Widescreen (YouTube / Promo)">
-                          16:9 Widescreen (YouTube / Promo)
-                        </option>
-                        <option value="4:5 Portrait (Feed Post)">4:5 Portrait (Feed Post)</option>
-                        <option value="Multiple Formats">Multiple Formats</option>
-                      </select>
+                      <textarea
+                        id="enquiry-details"
+                        rows={4}
+                        required
+                        value={form.details}
+                        onChange={(e) => setForm({ ...form, details: e.target.value })}
+                        placeholder="Tell me about your footage length, style reference, captions needed, and target deadline..."
+                        className="mt-2 block w-full resize-y rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
+                      />
                     </div>
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="enquiry-budget"
-                      className="block text-xs font-medium text-zinc-300"
+                    <motion.button
+                      whileHover={{ scale: 1.015 }}
+                      whileTap={{ scale: 0.985 }}
+                      transition={{ duration: 0.15 }}
+                      type="submit"
+                      className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors duration-150 hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                     >
-                      Estimated Budget
-                    </label>
-                    <select
-                      id="enquiry-budget"
-                      value={form.budget}
-                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className="mt-2 block w-full rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white transition-colors focus:border-amber-400 focus:outline-none"
-                    >
-                      <option value="Affordable Starter (₹300 – ₹800)">
-                        Affordable Starter (₹300 – ₹800)
-                      </option>
-                      <option value="Standard Edit (₹800 – ₹1,500)">
-                        Standard Edit (₹800 – ₹1,500)
-                      </option>
-                      <option value="Promotional / Commercial (₹1,500+)">
-                        Promotional / Commercial (₹1,500+)
-                      </option>
-                      <option value="Weekly / Monthly Package">Weekly / Monthly Package</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="enquiry-details"
-                      className="block text-xs font-medium text-zinc-300"
-                    >
-                      Project Brief
-                    </label>
-                    <textarea
-                      id="enquiry-details"
-                      rows={4}
-                      required
-                      value={form.details}
-                      onChange={(e) => setForm({ ...form, details: e.target.value })}
-                      placeholder="Tell me about your footage length, style reference, captions needed, and target deadline..."
-                      className="mt-2 block w-full resize-y rounded-xl border border-white/10 bg-[#0A0B0F] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-amber-400 focus:outline-none"
-                    />
-                  </div>
-
-                  <motion.button
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                    transition={{ duration: 0.15 }}
-                    type="submit"
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors duration-150 hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                  >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Prepare Enquiry & Send</span>
-                  </motion.button>
-                </motion.form>
-              )}
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Prepare Enquiry & Send</span>
+                    </motion.button>
+                  </motion.form>
+                )}
               </AnimatePresence>
             </div>
           </motion.div>

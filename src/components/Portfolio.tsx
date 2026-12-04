@@ -7,6 +7,7 @@ import {
   type PortfolioCategory,
   type PortfolioItem,
 } from '../data/portfolio';
+import SectionBackdrop from './SectionBackdrop';
 
 interface PortfolioProps {
   onOpenProject: (item: PortfolioItem) => void;
@@ -52,11 +53,12 @@ function ReelCard({ item, index, onOpen }: ReelCardProps) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 18, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
-      transition={{ duration: 0.35, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -5 }}
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ scale: 1.025, y: -5 }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className="group overflow-hidden rounded-2xl border border-white/10 bg-[#101115] transition-colors duration-200 hover:border-amber-400/50 hover:bg-[#13151B]"
@@ -77,7 +79,7 @@ function ReelCard({ item, index, onOpen }: ReelCardProps) {
             preload="metadata"
             onLoadedMetadata={handleLoadedMetadata}
             aria-label={`${item.title} video preview`}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
 
           {/* Contrast Scrim */}
@@ -147,14 +149,19 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
   }, [activeCategory]);
 
   return (
-    <section id="portfolio" className="border-t border-white/10 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="portfolio"
+      className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24"
+    >
+      <SectionBackdrop variant="portfolio" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header & Filter Controls */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"
         >
           <div>

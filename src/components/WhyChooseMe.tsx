@@ -1,17 +1,23 @@
 import { motion } from 'motion/react';
 import { whyChoosePillars } from '../data/services';
+import SectionBackdrop from './SectionBackdrop';
 
 export default function WhyChooseMe() {
   return (
-    <section id="why-me" className="border-t border-white/10 bg-[#0A0B0F] py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="why-me"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0A0B0F] py-20 sm:py-24"
+    >
+      <SectionBackdrop variant="why-me" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Sticky Editorial Intro */}
+          {/* Left Sticky Editorial Intro with Zoom-In */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             <p className="text-xs font-medium tracking-wide text-amber-400 sm:text-sm">
@@ -32,11 +38,11 @@ export default function WhyChooseMe() {
             {whyChoosePillars.map((pillar, idx) => (
               <motion.div
                 key={pillar.index}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ x: 6 }}
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.38, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ scale: 1.01, x: 6 }}
                 className="group flex flex-col gap-3 py-6 transition-colors duration-150 sm:flex-row sm:items-start sm:gap-6"
               >
                 <span className="shrink-0 font-mono text-sm font-medium text-amber-400 tabular-nums transition-transform duration-150 group-hover:scale-110">

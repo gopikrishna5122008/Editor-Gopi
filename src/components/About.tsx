@@ -3,21 +3,25 @@ import { motion } from 'motion/react';
 import { GraduationCap, MapPin, Scissors } from 'lucide-react';
 import { coreSkills } from '../data/services';
 import { siteConfig } from '../data/siteConfig';
+import SectionBackdrop from './SectionBackdrop';
+import TypewriterText from './TypewriterText';
 
 export default function About() {
   const [photoError, setPhotoError] = useState(false);
   const showProfilePhoto = Boolean(siteConfig.profilePhotoUrl) && !photoError;
 
   return (
-    <section id="about" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="about" className="relative overflow-hidden py-20 sm:py-24">
+      <SectionBackdrop variant="about" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Profile Photo Frame + Verified Credentials */}
+          {/* Left Column: Profile Photo Frame with Zoom-In Transition */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.92 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             <div className="group overflow-hidden rounded-2xl border border-white/10 bg-[#101115] transition-colors duration-200 hover:border-white/20">
@@ -28,7 +32,7 @@ export default function About() {
                     alt={`${siteConfig.name} portrait`}
                     referrerPolicy="no-referrer"
                     onError={() => setPhotoError(true)}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 ) : (
                   <div className="relative flex h-full w-full flex-col items-center justify-center p-8 text-center">
@@ -81,16 +85,24 @@ export default function About() {
 
           {/* Right Column: Narrative, Experience & Core Skills */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <p className="text-xs font-medium tracking-wide text-amber-400 sm:text-sm">About Me</p>
             <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Blending technical precision with modern video storytelling.
             </h2>
+            <p className="mt-2.5 min-h-[1.5rem] font-mono text-xs text-amber-300/90">
+              <TypewriterText
+                phrases={['1 Year Freelance Experience · B.E. CSE Student · Salem, TN']}
+                typingSpeed={30}
+                loop={false}
+                startOnView
+              />
+            </p>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">
               <p>
@@ -126,15 +138,15 @@ export default function About() {
                 {coreSkills.map((skill, idx) => (
                   <motion.div
                     key={skill}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
                     transition={{
-                      duration: 0.3,
+                      duration: 0.32,
                       delay: idx * 0.05,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    whileHover={{ x: 4 }}
+                    whileHover={{ scale: 1.02, x: 4 }}
                     className="flex items-center justify-between rounded-xl border border-white/10 bg-[#101115] px-4 py-3 transition-colors duration-150 hover:border-amber-400/35 hover:bg-[#14161D]"
                   >
                     <span className="text-sm font-medium text-zinc-200">{skill}</span>

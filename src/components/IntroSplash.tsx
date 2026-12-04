@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import TypewriterText from './TypewriterText';
 
 interface IntroSplashProps {
   isOpen: boolean;
@@ -46,7 +47,7 @@ export default function IntroSplash({ isOpen, onComplete }: IntroSplashProps) {
 
     const timer = window.setTimeout(() => {
       onComplete();
-    }, 3400);
+    }, 3900);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -140,14 +141,22 @@ export default function IntroSplash({ isOpen, onComplete }: IntroSplashProps) {
               </p>
             </motion.div>
 
-            {/* Opening Quote */}
+            {/* Opening Quote with Typing Animation */}
             <motion.blockquote
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 text-balance text-sm leading-relaxed text-zinc-300 italic sm:text-base"
+              transition={{ duration: 0.4, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 min-h-[3.2rem] text-balance text-sm leading-relaxed text-zinc-300 italic sm:text-base"
             >
-              &ldquo;{selectedQuote.text}&rdquo;
+              &ldquo;
+              <TypewriterText
+                key={quoteIndex}
+                phrases={[selectedQuote.text]}
+                typingSpeed={34}
+                startDelayMs={550}
+                loop={false}
+              />
+              &rdquo;
             </motion.blockquote>
 
             {/* Subtle Timeline Progress Indicator */}
@@ -158,7 +167,7 @@ export default function IntroSplash({ isOpen, onComplete }: IntroSplashProps) {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 3.1, ease: 'linear' }}
+                transition={{ duration: 3.6, ease: 'linear' }}
                 style={{ transformOrigin: 'left' }}
                 className="h-full w-full bg-gradient-to-r from-purple-400 via-amber-400 to-amber-300"
               />

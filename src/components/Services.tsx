@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { servicesList } from '../data/services';
+import SectionBackdrop from './SectionBackdrop';
 
 interface ServicesProps {
   onSelectService: (serviceTitle: string) => void;
@@ -8,13 +9,18 @@ interface ServicesProps {
 
 export default function Services({ onSelectService }: ServicesProps) {
   return (
-    <section id="services" className="border-t border-white/10 bg-[#0A0B0F] py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="services"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0A0B0F] py-20 sm:py-24"
+    >
+      <SectionBackdrop variant="services" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div>
@@ -29,18 +35,18 @@ export default function Services({ onSelectService }: ServicesProps) {
           </p>
         </motion.div>
 
-        {/* Asymmetric Numbered Bento Grid */}
+        {/* Asymmetric Numbered Bento Grid with Zoom-In Reveal */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {servicesList.map((service, idx) => {
             const spanClass = service.featured ? 'lg:col-span-6' : 'lg:col-span-6';
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4 }}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.38, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ scale: 1.02, y: -4 }}
                 className={`group flex flex-col justify-between rounded-2xl border p-6 transition-colors duration-200 sm:p-7 ${spanClass} ${
                   service.featured
                     ? 'border-amber-500/25 bg-[#121319] hover:border-amber-400/55 hover:bg-[#151720]'
